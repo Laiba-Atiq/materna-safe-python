@@ -76,6 +76,75 @@ All models use an 80/20 train-test split (`random_state=42`).
 
 ---
 
+## 🎬 Demo
+
+### Class Distribution
+
+![Class distribution of Risk Level](screenshots/class_distribution.png)
+
+### Outliers Before Cleaning
+
+![Box plots of medical features before outlier handling](screenshots/outliers_before_cleaning.png)
+
+### Numerical Features (after cleaning)
+
+![Box plots of numerical features](screenshots/numerical_features.png)
+
+### Categorical Features
+
+![Bar charts of binary features](screenshots/categorical_features.png)
+
+### Relations Between Numerical Features
+
+![Scatter plots of selected feature pairs](screenshots/feature_relations.png)
+
+### Pair Plot
+
+![Pair plot coloured by Risk Level](screenshots/pair_plot.png)
+
+### Sample Output: Random Forest
+
+```
+----------------------------MODEL STATISTICS-----------------------------
+
+Confusion Matrix:
+                        Pred High   Pred Low
+Actual High                    96          2
+Actual Low                      0        140
+
+Performance Metrics:
+Metric                     High        Low
+----------------------------------------------------
+Accuracy                 99.16%
+Precision               100.00%     98.59%
+Recall                   97.96%    100.00%
+F1 Score                 98.97%     99.29%
+
+Feature Importances:
+  Preexisting Diabetes       0.2184  (21.84%)
+  BMI                        0.2103  (21.03%)
+  BS                         0.1730  (17.30%)
+  Heart Rate                 0.1498  (14.98%)
+  Gestational Diabetes       0.0833  (8.33%)
+  Mental Health              0.0640  (6.40%)
+  Previous Complications     0.0364  (3.64%)
+  Age                        0.0220  (2.20%)
+  Diastolic                  0.0216  (2.16%)
+  Systolic BP                0.0211  (2.11%)
+  Body Temp                  0.0000  (0.00%)
+```
+
+### Sample Output: Example Prediction
+
+```
+Example Prediction:
+Risk Level : High
+P(High) : 96.6%
+P(Low) : 3.4%
+```
+
+---
+
 ## Project Structure
 
 ```
@@ -89,6 +158,7 @@ materna-safe-python/
 ├── xgBoost.py                 # XGBoost training and prediction
 ├── Dataset.csv                # Maternal health dataset
 ├── requirements.txt           # Python dependencies
+├── screenshots/               # Charts used in the README demo
 └── *.pkl                      # Saved models and label encoders
 ```
 
